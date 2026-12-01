@@ -27,17 +27,17 @@ PROXY_URL = os.getenv("PROXY_URL", "").strip()
 VENUE_CODE = "PRHN"
 VENUE_SLUG = "prasads-multiplex-hyderabad"
 CITY_CODE = "HYD"
-MOVIE_KEYWORD = "DOOMSDAY"
+MOVIE_KEYWORD = os.getenv("MOVIE_KEYWORD", "DOOMSDAY").strip() or "DOOMSDAY"
 SCREEN_KEYWORD = "PCX"
 
 DAYS_AHEAD = 28
-MIN_AVAILABLE_SEATS = 421  # strictly > 420 available seats
+MIN_AVAILABLE_SEATS = int(os.getenv("MIN_AVAILABLE_SEATS", "421") or "421")  # strictly > 420 available seats
 
 SEAT_LAYOUT_KEY = b"kYp3s6v9y$B&E)H+MbQeThWmZq4t7w!z"
 SEAT_LAYOUT_IV = b"\x00" * 16
 SEAT_LAYOUT_API = "https://services-in.bookmyshow.com/doTrans.aspx"
 
-STATE_FILE = Path(__file__).parent / "seen_pcx_shows.json"
+STATE_FILE = Path(__file__).parent / (os.getenv("STATE_FILE", "seen_pcx_shows.json").strip() or "seen_pcx_shows.json")
 
 BMS_CINEMA_PAGE = (
     "https://in.bookmyshow.com/cinemas/{city_lower}/{venue_slug}"
