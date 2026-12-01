@@ -1,0 +1,32 @@
+name: PCX Ticket Checker
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-tickets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --upgrade curl_cffi cryptography
+      - name: Run tracker
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+        run: python pcx_tracker.py
+      - name: Save seen shows
+        run: |
+          git config user.name "PCX Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add seen_pcx_shows.json || true
+          git commit -m "Update seen shows" || exit 0
+          git pull --rebase || true
+          git push
